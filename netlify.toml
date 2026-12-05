@@ -2,3 +2,4 @@
   command = "node build/apply-favicon.cjs"
   publish = "."
 
+# Retry shared A favicon deployment after restoring Netlify credits.
