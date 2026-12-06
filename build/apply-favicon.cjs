@@ -27,7 +27,7 @@ function visit(dir) {
       head.replace(/<link\b[^>]*>/gi, tag => {
         const rel = tag.match(/\brel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
         return rel && /(?:^|\s)(?:icon|apple-touch-icon|apple-touch-icon-precomposed|mask-icon)(?:\s|$)/i.test(rel[1]||rel[2]||rel[3]) ? '' : tag;
-      }).replace(/<\/head\s*>/i, tags+'\n</head>'));
+      }).replace(/<\/head\s*>/i, tags+"\n<script>(()=>{const clean=node=>{if(node.nodeType===3){if(node.parentElement?.closest('script,style,textarea,input,code,pre,[contenteditable]'))return;const next=node.data.replace(/ *\\u2014 */g,', ');if(next!==node.data)node.data=next;}else if(node.nodeType===1||node.nodeType===9){for(const child of node.childNodes)clean(child);}};const start=()=>{clean(document);new MutationObserver(records=>{for(const record of records){if(record.type==='characterData')clean(record.target);else record.addedNodes.forEach(clean);}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})();</script>\n</head>"));
     if (updated !== original) fs.writeFileSync(file,updated);
     count++;
   }
